@@ -88,6 +88,7 @@ jobs:
             libboost-program-options-dev \
             libbz2-dev \
             libexpat1-dev \
+            libleveldb-dev \
             liblz4-dev \
             make \
             nlohmann-json3-dev \
@@ -101,10 +102,12 @@ jobs:
             boost-devel \
             bzip2-devel \
             cmake \
+            diffutils \
             expat-devel \
             gcc-c++ \
             git \
             json-devel \
+            leveldb-devel \
             lz4-devel \
             make \
             pandoc \
@@ -151,7 +154,7 @@ jobs:
       CXXFLAGS: -Werror
       BUILD_TYPE: ${{ matrix.build_type }}
     steps:
-      - run: brew install boost nlohmann-json
+      - run: brew install boost leveldb nlohmann-json
       - uses: actions/checkout@v7
       - uses: ./.github/actions/install-from-git
       - uses: ./.github/actions/cmake
@@ -174,6 +177,7 @@ jobs:
             boost-program-options \
             bzip2 \
             expat \
+            leveldb \
             lz4 \
             nlohmann-json \
             zlib

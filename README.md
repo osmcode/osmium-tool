@@ -11,7 +11,7 @@ Official web site: https://osmcode.org/osmium-tool/
 
 ## Prerequisites
 
-You need a C++17 compliant compiler.
+You need a C++ compiler with at least C++17 support.
 
 You also need the following libraries:
 
@@ -76,6 +76,21 @@ You also need the following libraries:
         Debian/Ubuntu: pandoc
         Fedora/CentOS: pandoc
         openSUSE: pandoc
+
+For optional CODA database support you need *one* of the following:
+
+    leveldb (default)
+        https://github.com/google/leveldb
+        Debian/Ubuntu: libleveldb-dev
+
+    rocksdb
+        https://rocksdb.org/
+        Debian/Ubuntu: librocksdb-dev
+        Needs C++20
+
+    lmdb
+        https://symas.com/lmdb.php
+        Debian/Ubuntu: liblmdb-dev
 
 On Linux systems most of these libraries are available through your package
 manager, see the list above for the names of the packages. But make sure to

@@ -11,6 +11,7 @@ runs:
         cmake -LA .. \
               -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake \
               -DOsmium_DEBUG=TRUE \
-              -DPROTOZERO_INCLUDE_DIR=${GITHUB_WORKSPACE}/../protozero/include
+              -DPROTOZERO_INCLUDE_DIR=${GITHUB_WORKSPACE}/../protozero/include \
+              -DCMAKE_BUILD_TYPE=Dev
       shell: bash
       working-directory: build

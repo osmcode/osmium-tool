@@ -10,6 +10,7 @@ runs:
              libboost-dev \
              libboost-program-options-dev \
              libbz2-dev \
+             libleveldb-dev \
              liblz4-dev \
              nlohmann-json3-dev \
              pandoc

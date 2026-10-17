@@ -14,6 +14,7 @@ add_executable(osmium
 )
 
 target_link_libraries(osmium ${Boost_LIBRARIES} ${OSMIUM_LIBRARIES})
+target_link_libraries(osmium ${CODA_BASE_LIBS})
 
 install(TARGETS osmium DESTINATION bin)
 

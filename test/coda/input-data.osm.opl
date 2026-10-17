@@ -1,0 +1,7 @@
+n10 x1 y1
+n11 x1 y2
+n12 x1 y3
+n13 x1 y4
+w20 Nn10,n11,n12 Tfoo=bar
+w21 Nn12,n13 Txyz=abc
+r30 Mn12@m1,w20@m2

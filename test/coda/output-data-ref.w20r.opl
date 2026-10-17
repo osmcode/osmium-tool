@@ -1,0 +1,4 @@
+n10 T x1 y1
+n11 T x1 y2
+n12 T x1 y3
+w20 Tfoo=bar Nn10,n11,n12

@@ -229,3 +229,14 @@ void with_osm_output::setup_header(osmium::io::Header& header, const osmium::io:
     init_header(header, input_header, m_output_headers);
 }
 
+void with_coda::setup_database_directory(const boost::program_options::variables_map& vm) {
+    if (vm.count("database-directory")) {
+        m_database_directory = vm["database-directory"].as<std::string>();
+    }
+}
+
+void with_coda::show_coda_arguments(osmium::VerboseOutput& vout) {
+    vout << "  database options:\n";
+    vout << "    database directory: " << m_database_directory << "\n";
+}
+

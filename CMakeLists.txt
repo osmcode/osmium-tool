@@ -54,6 +54,8 @@ option(BUILD_TESTING "Build the tests" ON)
 # See https://github.com/osmcode/osmium-tool/issues/274
 option(RUN_TESTS_WITH_BINARY_COMPARE "Run tests that do binary comparisons" ON)
 
+set(CODA_LIB leveldb CACHE STRING "library to use for the database functionality ('leveldb', 'rocksdb', 'lmdb', or 'none')")
+
 
 #-----------------------------------------------------------------------------
 #
@@ -160,6 +162,30 @@ set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "${RWD_COMPILE_OPTIONS}"
     CACHE STRING "Flags used by the compiler during RELWITHDEBINFO builds."
     FORCE)
 
+if(CODA_LIB STREQUAL "none")
+    message(STATUS "No coda library set, compiling without coda support")
+elseif(CODA_LIB STREQUAL "leveldb")
+    message(STATUS "Using leveldb for CODA")
+    find_library(LEVELDB_LIB leveldb REQUIRED)
+    set(CODA_BASE_LIBS ${LEVELDB_LIB})
+    add_definitions(-DOSMIUM_WITH_CODA)
+    add_definitions(-DOSMIUM_CODA_USE_LEVELDB)
+elseif(CODA_LIB STREQUAL "rocksdb")
+    message(STATUS "Using rocksdb for CODA")
+    find_library(ROCKSDB_LIB rocksdb REQUIRED)
+    set(CODA_BASE_LIBS ${ROCKSDB_LIB})
+    add_definitions(-DOSMIUM_WITH_CODA)
+    add_definitions(-DOSMIUM_CODA_USE_ROCKSDB)
+elseif(CODA_LIB STREQUAL "lmdb")
+    message(STATUS "Using lmdb for CODA")
+    find_library(LMDB_LIB lmdb REQUIRED)
+    set(CODA_BASE_LIBS ${LMDB_LIB})
+    add_definitions(-DOSMIUM_WITH_CODA)
+    add_definitions(-DOSMIUM_CODA_USE_LMDB)
+else()
+    message(FATAL_ERROR "CODA_LIB must be set to 'leveldb', 'rocksdb', 'lmdb', or 'none'")
+endif()
+
 
 #-----------------------------------------------------------------------------
 #
@@ -255,6 +281,21 @@ SET(OSMIUM_COMMANDS
     tags-filter
     time-filter
 )
+
+SET(OSMIUM_CODA_COMMANDS
+    create
+    dump
+    index
+    info
+    query
+    update
+)
+
+if(NOT CODA_LIB STREQUAL "none")
+    foreach(_command ${OSMIUM_CODA_COMMANDS})
+        list(APPEND OSMIUM_COMMANDS "coda-${_command}")
+    endforeach()
+endif()
 
 set(OSMIUM_SOURCE_FILES
     cmd.cpp

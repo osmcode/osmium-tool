@@ -26,6 +26,15 @@
 #include "command_tags_filter.hpp"
 #include "command_time_filter.hpp"
 
+#ifndef OSMIUM_NO_CODA
+# include "command_coda_create.hpp"
+# include "command_coda_dump.hpp"
+# include "command_coda_index.hpp"
+# include "command_coda_info.hpp"
+# include "command_coda_query.hpp"
+# include "command_coda_update.hpp"
+#endif
+
 void register_commands(CommandFactory& cmd_factory) {
     cmd_factory.register_command("add-locations-to-ways", "Add node locations to ways", [&]() {
         return std::make_unique<CommandAddLocationsToWays>(cmd_factory);
@@ -50,6 +59,32 @@ void register_commands(CommandFactory& cmd_factory) {
     cmd_factory.register_command("create-locations-index", "Create node locations index on disk", [&]() {
         return std::make_unique<CommandCreateLocationsIndex>(cmd_factory);
     });
+
+#ifndef OSMIUM_NO_CODA
+    cmd_factory.register_command("coda-create", "Create OSM CODA database from OSM data file", [&]() {
+        return std::make_unique<CommandCodaCreate>(cmd_factory);
+    });
+
+    cmd_factory.register_command("coda-dump", "Dump OSM CODA database to OSM data file", [&]() {
+        return std::make_unique<CommandCodaDump>(cmd_factory);
+    });
+
+    cmd_factory.register_command("coda-index", "Query OSM CODA database index", [&]() {
+        return std::make_unique<CommandCodaIndex>(cmd_factory);
+    });
+
+    cmd_factory.register_command("coda-info", "Show OSM CODA database properties", [&]() {
+        return std::make_unique<CommandCodaInfo>(cmd_factory);
+    });
+
+    cmd_factory.register_command("coda-query", "Query OSM CODA database", [&]() {
+        return std::make_unique<CommandCodaQuery>(cmd_factory);
+    });
+
+    cmd_factory.register_command("coda-update", "Update OSM CODA database from OSM change file", [&]() {
+        return std::make_unique<CommandCodaUpdate>(cmd_factory);
+    });
+#endif
 
     cmd_factory.register_command("derive-changes", "Create OSM change files from two OSM data files", [&]() {
         return std::make_unique<CommandDeriveChanges>(cmd_factory);

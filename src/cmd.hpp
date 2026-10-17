@@ -194,6 +194,24 @@ public:
 
 }; // class with_multiple_osm_inputs
 
+class with_coda {
+
+protected:
+
+    std::string m_database_directory;
+
+public:
+
+    void setup_database_directory(const boost::program_options::variables_map& vm);
+
+    void show_coda_arguments(osmium::VerboseOutput& vout);
+
+    const std::string& database_directory() const {
+        return m_database_directory;
+    }
+
+}; // class with_coda
+
 class CommandWithSingleOSMInput : public Command, public with_single_osm_input {
 
 public:
@@ -221,6 +239,16 @@ public:
     }
 
 }; // class CommandWithMultipleOSMInputs
+
+class CommandWithCoda : public Command, public with_coda {
+
+public:
+
+    explicit CommandWithCoda(const CommandFactory& command_factory) :
+        Command(command_factory) {
+    }
+
+}; // class CommandWithCoda
 
 void init_header(osmium::io::Header& header, const osmium::io::Header& input_header, const std::vector<std::string>& options);
 

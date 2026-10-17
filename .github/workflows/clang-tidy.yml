@@ -37,6 +37,7 @@ jobs:
             libboost-program-options-dev \
             libbz2-dev \
             libexpat1-dev \
+            libleveldb-dev \
             liblz4-dev \
             make \
             nlohmann-json3-dev \

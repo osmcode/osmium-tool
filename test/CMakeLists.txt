@@ -24,7 +24,7 @@ foreach(_source_file ${OSMIUM_SOURCE_FILES})
 endforeach()
 
 add_executable(unit_tests unit_tests.cpp ${ALL_COMMANDS} ${ALL_UNIT_TESTS} ${PROJECT_BINARY_DIR}/src/version.cpp)
-target_link_libraries(unit_tests ${Boost_LIBRARIES} ${OSMIUM_LIBRARIES})
+target_link_libraries(unit_tests ${Boost_LIBRARIES} ${OSMIUM_LIBRARIES} ${CODA_BASE_LIBS})
 add_test(NAME unit_tests COMMAND unit_tests WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}")
 
 
@@ -103,5 +103,9 @@ foreach(_extra_tests formats help misc)
     add_subdirectory(${_extra_tests})
 endforeach()
 
+if(NOT CODA_LIB STREQUAL "none")
+    message(STATUS "Adding tests in 'coda'")
+    add_subdirectory("coda")
+endif()
 
 #-----------------------------------------------------------------------------

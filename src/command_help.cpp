@@ -73,6 +73,9 @@ bool CommandHelp::run() {
         }
 
         std::cout << "\nTOPICS:\n"
+#ifndef OSMIUM_NO_CODA
+                     "  coda                    CODA Database supported by Osmium\n"
+#endif
                      "  file-formats            File formats supported by Osmium\n"
                      "  index-types             Index types for storing node locations\n"
                      "  output-headers          Header options that can be set on output files\n";
@@ -88,6 +91,13 @@ bool CommandHelp::run() {
         show_help(m_topic, std::string{"osmium "} + m_topic + ": " + description);
         return true;
     }
+
+#ifndef OSMIUM_NO_CODA
+    if (m_topic == "coda") {
+        show_help("coda", "");
+        return true;
+    }
+#endif
 
     if (m_topic == "file-formats") {
         show_help("file-formats", "osmium file-formats: Supported formats are 'xml', 'pbf', and 'opl'.");
