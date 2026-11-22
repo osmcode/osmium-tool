@@ -184,7 +184,7 @@ public:
 
 }; // class copy_first_with_id
 
-void update_nodes_if_way(osmium::OSMObject* object, const location_index_type& location_index) {
+void update_nodes_if_way(osmium::OSMObject* object, location_index_type& location_index) {
     if (object->type() != osmium::item_type::way) {
         return;
     }

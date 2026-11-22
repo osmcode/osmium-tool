@@ -122,7 +122,7 @@ bool CommandQueryLocationsIndex::run() {
         throw std::system_error{errno, std::system_category(), std::string("Can not open index file '") + m_index_file_name + "'"};
     }
 
-    const osmium::index::map::DenseFileArray<osmium::unsigned_object_id_type, osmium::Location> location_index{fd};
+    osmium::index::map::DenseFileArray<osmium::unsigned_object_id_type, osmium::Location> location_index{fd};
 
     if (m_dump) {
         const std::size_t max_buffer_size = 11UL * 1024UL * 1024UL;
