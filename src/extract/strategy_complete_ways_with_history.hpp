@@ -54,9 +54,9 @@ namespace strategy_complete_ways_with_history {
     public:
         explicit Strategy(const std::vector<std::unique_ptr<Extract>>& extracts, const osmium::Options& /*options*/);
 
-        const char* name() const noexcept override final;
+        const char* name() const noexcept final;
 
-        void run(osmium::VerboseOutput& vout, bool display_progress, const osmium::io::File& input_file) override final;
+        void run(osmium::VerboseOutput& vout, bool display_progress, const osmium::io::File& input_file) final;
 
     }; // class Strategy
 

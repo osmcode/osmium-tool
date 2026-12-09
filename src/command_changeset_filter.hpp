@@ -53,17 +53,17 @@ public:
         CommandWithSingleOSMInput(command_factory) {
     }
 
-    bool setup(const std::vector<std::string>& arguments) override final;
+    bool setup(const std::vector<std::string>& arguments) final;
 
-    void show_arguments() override final;
+    void show_arguments() final;
 
-    bool run() override final;
+    bool run() final;
 
-    const char* name() const noexcept override final {
+    const char* name() const noexcept final {
         return "changeset-filter";
     }
 
-    const char* synopsis() const noexcept override final {
+    const char* synopsis() const noexcept final {
         return "osmium changeset-filter [OPTIONS] OSM-CHANGESET-FILE";
     }
 

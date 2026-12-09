@@ -33,11 +33,11 @@ public:
         Extract(output_file, description, box) {
     }
 
-    bool contains(const osmium::Location& location) const noexcept override final;
+    bool contains(const osmium::Location& location) const noexcept final;
 
-    const char* geometry_type() const noexcept override final;
+    const char* geometry_type() const noexcept final;
 
-    std::string geometry_as_text() const override final;
+    std::string geometry_as_text() const final;
 
 }; // class ExtractBBox
 

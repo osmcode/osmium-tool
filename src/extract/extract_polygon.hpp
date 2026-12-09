@@ -52,11 +52,11 @@ public:
 
     ExtractPolygon(const osmium::io::File& output_file, const std::string& description, const osmium::memory::Buffer& buffer, std::size_t offset);
 
-    bool contains(const osmium::Location& location) const noexcept override final;
+    bool contains(const osmium::Location& location) const noexcept final;
 
-    const char* geometry_type() const noexcept override final;
+    const char* geometry_type() const noexcept final;
 
-    std::string geometry_as_text() const override final;
+    std::string geometry_as_text() const final;
 
 }; // class ExtractPolygon
 

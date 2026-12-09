@@ -38,15 +38,15 @@ public:
         Command(command_factory) {
     }
 
-    bool setup(const std::vector<std::string>& arguments) override final;
+    bool setup(const std::vector<std::string>& arguments) final;
 
-    bool run() override final;
+    bool run() final;
 
-    const char* name() const noexcept override final {
+    const char* name() const noexcept final {
         return "help";
     }
 
-    const char* synopsis() const noexcept override final {
+    const char* synopsis() const noexcept final {
         return "osmium COMMAND [ARG...]\n"
                "       osmium --version";
     }
