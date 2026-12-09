@@ -19,9 +19,12 @@ Checks:
   - '-fuchsia-*'  # Much too strict.
   - '-hicpp-avoid-c-arrays'  # Makes sense for some arrays, but especially for char arrays using std::array isn't a good solution.
   - '-hicpp-vararg'  # Sometimes calling vararg functions is necessary.
+  - '-llvm-header-guard'  # We use a different convention.
   - '-llvm-prefer-static-over-anonymous-namespace'  # Matter of taste and we are not following this one.
+  - '-llvm-use-ranges'  # Not applicable.
   - '-llvmlibc-*'  # Not applicable.
   - '-misc-include-cleaner'  # Too many reports. Disabled for now.
+  - '-misc-multiple-inheritance'  # Works for us.
   - '-misc-no-recursion'  # Nothing wrong with recursion.
   - '-modernize-avoid-c-arrays'  # Makes sense for some arrays, but especially for char arrays using std::array isn't a good solution.
   - '-modernize-use-nodiscard'  # Maybe good for a library, but overkill for an application.
