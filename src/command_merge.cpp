@@ -225,6 +225,7 @@ bool CommandMerge::run() {
     m_vout << "Opening output file...\n";
     osmium::io::Header header;
     setup_header(header);
+    header.set("sorting", "Type_then_ID");
 
     osmium::io::Writer writer{m_output_file, header, m_output_overwrite, m_fsync};
 
