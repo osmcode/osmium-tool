@@ -5,10 +5,11 @@
 
 #include <osmium/tags/tags_filter.hpp>
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
-enum class tags_filter_rule_type {
+enum class tags_filter_rule_type : std::uint8_t {
     none  = 0,
     any   = 1,
     list  = 2,

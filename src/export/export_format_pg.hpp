@@ -29,11 +29,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <osmium/geom/wkb.hpp>
 #include <osmium/io/writer_options.hpp>
 
+#include <cstdint>
 #include <string>
 
 class ExportFormatPg : public ExportFormat {
 
-    enum tags_output_format {
+    enum class tags_output_format : std::uint8_t {
         json,
         hstore
     };

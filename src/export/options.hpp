@@ -26,9 +26,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <osmium/tags/tags_filter.hpp>
 #include <osmium/util/options.hpp>
 
+#include <cstdint>
 #include <string>
 
-enum class unique_id_type {
+enum class unique_id_type : std::uint8_t {
     none    = 0,
     counter = 1,
     type_id = 2
