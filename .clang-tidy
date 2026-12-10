@@ -34,6 +34,7 @@ Checks:
   - '-readability-identifier-length'  # Short identifiers are sometimes okay.
   - '-readability-implicit-bool-conversion'  # I don't think this makes the code more readable.
   - '-readability-magic-numbers'  # Generally good advice, but there are too many places where this is useful, for instance in tests.
+  - '-readability-trailing-comma'  # Questionable.
 # WarningsAsErrors: '*'
 CheckOptions:
   - key: cppcoreguidelines-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic
