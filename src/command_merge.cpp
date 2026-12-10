@@ -231,7 +231,7 @@ bool CommandMerge::run() {
 
     if (m_input_files.size() == 1) {
         m_vout << "Single input file. Copying to output file...\n";
-        osmium::io::ReaderWithProgressBar reader{display_progress(), m_input_files[0]};
+        osmium::io::ReaderWithProgressBar reader{display_progress(), m_input_files.at(0)};
         while (osmium::memory::Buffer buffer = reader.read()) {
             writer(std::move(buffer));
         }

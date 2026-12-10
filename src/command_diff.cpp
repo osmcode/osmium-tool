@@ -294,8 +294,8 @@ void CommandDiff::update_object_crc(osmium::CRC<osmium::CRC_zlib>* crc, const os
 }
 
 bool CommandDiff::run() {
-    osmium::io::Reader reader1{m_input_files[0], osm_entity_bits()};
-    osmium::io::ReaderWithProgressBar reader2{display_progress(), m_input_files[1], osm_entity_bits()};
+    osmium::io::Reader reader1{m_input_files.at(0), osm_entity_bits()};
+    osmium::io::ReaderWithProgressBar reader2{display_progress(), m_input_files.at(1), osm_entity_bits()};
     const auto in1 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader1);
     const auto in2 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader2);
     auto it1 = in1.begin();

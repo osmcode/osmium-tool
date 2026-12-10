@@ -63,7 +63,7 @@ PolyFileParser::PolyFileParser(osmium::memory::Buffer& buffer, const std::string
 }
 
 void PolyFileParser::parse_ring() {
-    const bool is_inner_ring = line()[0] == '!';
+    const bool is_inner_ring = line().at(0) == '!';
     ++m_line;
 
     std::vector<osmium::Location> coordinates;

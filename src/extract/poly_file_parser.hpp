@@ -58,8 +58,8 @@ class PolyFileParser {
     void parse_ring();
     void parse_multipolygon();
 
-    const std::string& line() const noexcept {
-        return m_data[m_line];
+    const std::string& line() const {
+        return m_data.at(m_line);
     }
 
     [[noreturn]] void error(const std::string& message);

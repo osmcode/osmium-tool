@@ -65,9 +65,9 @@ osmium::geom::Coordinates parse_coordinate(const nlohmann::json& value) {
         throw config_error{"Coordinates array must have exactly two elements."};
     }
 
-    if (value[0].is_number() && value[1].is_number()) {
-        return osmium::geom::Coordinates{value[0].template get<double>(),
-                                         value[1].template get<double>()};
+    if (value.at(0).is_number() && value.at(1).is_number()) {
+        return osmium::geom::Coordinates{value.at(0).template get<double>(),
+                                         value.at(1).template get<double>()};
     }
 
     throw config_error{"Coordinates array must contain numbers."};
@@ -98,7 +98,7 @@ void parse_rings(const nlohmann::json& value, osmium::builder::AreaBuilder* buil
     }
 
     {
-        auto outer_ring = parse_ring(value[0]);
+        auto outer_ring = parse_ring(value.at(0));
         if (!is_ccw(outer_ring)) {
             std::reverse(outer_ring.begin(), outer_ring.end());
         }
@@ -117,7 +117,7 @@ void parse_rings(const nlohmann::json& value, osmium::builder::AreaBuilder* buil
     }
 
     for (unsigned int i = 1; i < value.size(); ++i) {
-        auto inner_ring = parse_ring(value[i]);
+        auto inner_ring = parse_ring(value.at(i));
         if (is_ccw(inner_ring)) {
             std::reverse(inner_ring.begin(), inner_ring.end());
         }
@@ -260,7 +260,7 @@ std::size_t GeoJSONFileParser::operator()() {
                 throw config_error{"Features array must contain at least one polygon."};
             }
 
-            const auto& json_first_feature = (*json_features)[0];
+            const auto& json_first_feature = json_features->at(0);
             if (!json_first_feature.is_object()) {
                 error("Expected values of 'features' array to be a objects.");
             }

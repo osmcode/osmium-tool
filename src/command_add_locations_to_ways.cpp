@@ -195,8 +195,8 @@ bool CommandAddLocationsToWays::run() {
     }
 
     if (m_input_files.size() == 1) { // single input file
-        m_vout << "Copying input file '" << m_input_files[0].filename() << "'...\n";
-        osmium::io::Reader reader{m_input_files[0]};
+        m_vout << "Copying input file '" << m_input_files.at(0).filename() << "'...\n";
+        osmium::io::Reader reader{m_input_files.at(0)};
         osmium::io::Header header{reader.header()};
         setup_header(header);
         writer.set_header(header);

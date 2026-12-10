@@ -149,14 +149,14 @@ osmium::object_id_type get_start_id(const std::string& s) {
 void CommandRenumber::set_start_ids(const std::string& str) {
     const auto start_ids = osmium::split_string(str, ',');
     if (start_ids.size() == 1) {
-        const auto id = get_start_id(start_ids[0]);
+        const auto id = get_start_id(start_ids.at(0));
         m_id_map(osmium::item_type::node).set_start_id(id);
         m_id_map(osmium::item_type::way).set_start_id(id);
         m_id_map(osmium::item_type::relation).set_start_id(id);
     } else if (start_ids.size() == 3) {
-        m_id_map(osmium::item_type::node).set_start_id(get_start_id(start_ids[0]));
-        m_id_map(osmium::item_type::way).set_start_id(get_start_id(start_ids[1]));
-        m_id_map(osmium::item_type::relation).set_start_id(get_start_id(start_ids[2]));
+        m_id_map(osmium::item_type::node).set_start_id(get_start_id(start_ids.at(0)));
+        m_id_map(osmium::item_type::way).set_start_id(get_start_id(start_ids.at(1)));
+        m_id_map(osmium::item_type::relation).set_start_id(get_start_id(start_ids.at(2)));
     } else {
         throw argument_error{"The --start-id/s option must be followed by exactly 1 ID or 3 IDs separated by commas"};
     }

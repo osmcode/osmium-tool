@@ -157,10 +157,10 @@ bool CommandCat::run() {
     std::size_t bytes_written = 0;
 
     if (m_input_files.size() == 1) { // single input file
-        osmium::io::Reader reader{m_input_files[0], osm_entity_bits()};
+        osmium::io::Reader reader{m_input_files.at(0), osm_entity_bits()};
         osmium::io::Header header{reader.header()};
 
-        report_filename(&m_vout, m_input_files[0], reader);
+        report_filename(&m_vout, m_input_files.at(0), reader);
 
         setup_header(header);
         osmium::io::Writer writer{m_output_file, header, m_output_overwrite, m_fsync};

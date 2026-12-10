@@ -82,14 +82,14 @@ osmium::Box parse_bbox(const nlohmann::json& value) {
             throw config_error{"'bbox' must be an array with exactly four elements."};
         }
 
-        if (!value[0].is_number() || !value[1].is_number() || !value[2].is_number() || !value[3].is_number()) {
+        if (!value.at(0).is_number() || !value.at(1).is_number() || !value.at(2).is_number() || !value.at(3).is_number()) {
             throw config_error{"'bbox' array elements must be numbers."};
         }
 
-        const auto value0 = value[0].template get<double>();
-        const auto value1 = value[1].template get<double>();
-        const auto value2 = value[2].template get<double>();
-        const auto value3 = value[3].template get<double>();
+        const auto value0 = value.at(0).template get<double>();
+        const auto value1 = value.at(1).template get<double>();
+        const auto value2 = value.at(2).template get<double>();
+        const auto value3 = value.at(3).template get<double>();
 
         if (value0 < -180.0 || value0 > 180.0) {
             throw config_error{"Invalid coordinate in bbox: " + std::to_string(value0) + "."};

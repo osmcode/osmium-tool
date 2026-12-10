@@ -10,7 +10,7 @@ double calculate_double_area(const std::vector<osmium::Location>& coordinates) {
     auto prev = coordinates.front();
 
     for (unsigned i = 1; i < coordinates.size(); ++i) {
-        auto const cur = coordinates[i];
+        auto const cur = coordinates.at(i);
         total += (prev.lon() * cur.lat()) - (cur.lon() * prev.lat());
         prev = cur;
     }
@@ -25,7 +25,7 @@ double calculate_double_area(const std::vector<osmium::geom::Coordinates>& coord
     auto prev = coordinates.front();
 
     for (unsigned i = 1; i < coordinates.size(); ++i) {
-        auto const cur = coordinates[i];
+        auto const cur = coordinates.at(i);
         total += (prev.x * cur.y) - (cur.x * prev.y);
         prev = cur;
     }

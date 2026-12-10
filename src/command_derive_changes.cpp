@@ -158,8 +158,8 @@ bool CommandDeriveChanges::run() {
     osmium::io::Writer writer{m_output_file, m_output_overwrite, m_fsync};
 
     m_vout << "Opening input files...\n";
-    osmium::io::Reader reader1{m_input_files[0], osmium::osm_entity_bits::object};
-    osmium::io::ReaderWithProgressBar reader2{display_progress(), m_input_files[1], osmium::osm_entity_bits::object};
+    osmium::io::Reader reader1{m_input_files.at(0), osmium::osm_entity_bits::object};
+    osmium::io::ReaderWithProgressBar reader2{display_progress(), m_input_files.at(1), osmium::osm_entity_bits::object};
     const auto in1 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader1);
     const auto in2 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader2);
     auto it1 = in1.begin();
