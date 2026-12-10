@@ -181,6 +181,7 @@ void CommandDiff::show_arguments() {
     show_object_types(m_vout);
 }
 
+namespace {
 
 class OutputAction {
 
@@ -274,6 +275,8 @@ public:
     }
 
 }; // class OutputActionOSM
+
+} // anonymous namespace
 
 void CommandDiff::update_object_crc(osmium::CRC<osmium::CRC_zlib>* crc, const osmium::OSMObject &object) const {
     crc->update_bool(object.visible());

@@ -70,6 +70,8 @@ using json = nlohmann::ordered_json;
 
 /*************************************************************************/
 
+namespace {
+
 struct InfoHandler : public osmium::handler::Handler {
 
     osmium::Box bounds;
@@ -219,8 +221,6 @@ public:
 
 }; // class Output
 
-namespace {
-
 osmium::object_id_type get_smallest(osmium::object_id_type id) noexcept {
     return id == osmium::min_op<osmium::object_id_type>{}() ? 0 : id;
 }
@@ -228,8 +228,6 @@ osmium::object_id_type get_smallest(osmium::object_id_type id) noexcept {
 osmium::object_id_type get_largest(osmium::object_id_type id) noexcept {
     return id == osmium::max_op<osmium::object_id_type>{}() ? 0 : id;
 }
-
-} // anonymous namespace
 
 class HumanReadableOutput : public Output {
 
@@ -655,6 +653,8 @@ public:
     }
 
 }; // class SimpleOutput
+
+} // anonymous namespace
 
 
 /*************************************************************************/

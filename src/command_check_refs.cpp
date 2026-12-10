@@ -97,6 +97,8 @@ void CommandCheckRefs::show_arguments() {
     m_vout << "    check relations: " << yes_no(m_check_relations);
 }
 
+namespace {
+
 class RefCheckHandler : public osmium::handler::Handler {
 
     osmium::nwr_array<osmium::index::IdSetDense<osmium::unsigned_object_id_type>> m_idset_pos;
@@ -279,6 +281,8 @@ public:
     }
 
 }; // class RefCheckHandler
+
+} // anonymous namespace
 
 bool CommandCheckRefs::run() {
     osmium::io::Reader reader{m_input_file};
