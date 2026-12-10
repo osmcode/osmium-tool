@@ -89,7 +89,7 @@ public:
     // This function should not attempt to open any files or
     // do any other actual work. That will happen in the run()
     // function.
-    virtual bool setup(const std::vector<std::string>&) {
+    virtual bool setup(const std::vector<std::string>& /*arguments*/) {
         return true;
     }
 

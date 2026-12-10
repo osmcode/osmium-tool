@@ -137,22 +137,22 @@ protected:
         return *static_cast<TChild*>(this);
     }
 
-    void node(const osmium::Node&) {
+    void node(const osmium::Node& /*node*/) {
     }
 
-    void way(const osmium::Way&) {
+    void way(const osmium::Way& /*way*/) {
     }
 
-    void relation(const osmium::Relation&) {
+    void relation(const osmium::Relation& /*relation*/) {
     }
 
-    void enode(extract_data*, const osmium::Node&) {
+    void enode(extract_data* /*e*/, const osmium::Node& /*node*/) {
     }
 
-    void eway(extract_data*, const osmium::Way&) {
+    void eway(extract_data* /*e*/, const osmium::Way& /*way*/) {
     }
 
-    void erelation(extract_data*, const osmium::Relation&) {
+    void erelation(extract_data* /*e*/, const osmium::Relation& /*relation*/) {
     }
 
 public:
