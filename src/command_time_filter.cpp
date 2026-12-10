@@ -152,10 +152,10 @@ bool CommandTimeFilter::run() {
     osmium::io::Writer writer{m_output_file, header, m_output_overwrite, m_fsync};
 
     m_vout << "Filter data while copying it from input to output...\n";
-    auto input = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader);
-    auto diff_begin = osmium::make_diff_iterator(input.begin(), input.end());
-    auto diff_end   = osmium::make_diff_iterator(input.end(), input.end());
-    auto out = osmium::io::make_output_iterator(writer);
+    const auto input = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader);
+    const auto diff_begin = osmium::make_diff_iterator(input.begin(), input.end());
+    const auto diff_end   = osmium::make_diff_iterator(input.end(), input.end());
+    const auto out = osmium::io::make_output_iterator(writer);
 
     if (m_from == m_to) {
         std::copy_if(

@@ -157,7 +157,7 @@ bool CommandSort::run_single_pass() {
     objects.sort(osmium::object_order_type_id_version());
 
     m_vout << "Writing out sorted data...\n";
-    auto out = osmium::io::make_output_iterator(writer);
+    const auto out = osmium::io::make_output_iterator(writer);
     std::copy(objects.begin(), objects.end(), out);
 
     m_vout << "Closing output file...\n";
@@ -238,7 +238,7 @@ bool CommandSort::run_multi_pass() {
         objects.sort(osmium::object_order_type_id_version());
 
         m_vout << "Writing out sorted data...\n";
-        auto out = osmium::io::make_output_iterator(writer);
+        const auto out = osmium::io::make_output_iterator(writer);
         std::copy(objects.begin(), objects.end(), out);
     }
 

@@ -154,7 +154,7 @@ bool CommandRemoveId::run() {
     osmium::ProgressBar progress_bar{reader.file_size(), display_progress()};
     while (osmium::memory::Buffer buffer = reader.read()) {
         progress_bar.update(reader.offset());
-        for (auto& object : buffer.select<osmium::OSMObject>()) {
+        for (const auto& object : buffer.select<osmium::OSMObject>()) {
             if (!m_ids(object.type()).get(object.positive_id())) {
                 writer(object);
             }

@@ -92,7 +92,7 @@ class Pass {
     TStrategy* m_strategy;
 
     void run_impl(osmium::ProgressBar& progress_bar, osmium::io::Reader& reader) {
-        while (osmium::memory::Buffer buffer = reader.read()) {
+        while (const osmium::memory::Buffer buffer = reader.read()) {
             progress_bar.update(reader.offset());
             for (const auto& object : buffer) {
                 switch (object.type()) {

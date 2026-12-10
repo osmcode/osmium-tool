@@ -160,12 +160,12 @@ bool CommandDeriveChanges::run() {
     m_vout << "Opening input files...\n";
     osmium::io::Reader reader1{m_input_files[0], osmium::osm_entity_bits::object};
     osmium::io::ReaderWithProgressBar reader2{display_progress(), m_input_files[1], osmium::osm_entity_bits::object};
-    auto in1 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader1);
-    auto in2 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader2);
+    const auto in1 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader1);
+    const auto in2 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader2);
     auto it1 = in1.begin();
     auto it2 = in2.begin();
-    auto end1 = in1.end();
-    auto end2 = in2.end();
+    const auto end1 = in1.end();
+    const auto end2 = in2.end();
 
     osmium::io::Header header;
     setup_header(header);

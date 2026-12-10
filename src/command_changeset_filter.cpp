@@ -123,7 +123,7 @@ bool CommandChangesetFilter::setup(const std::vector<std::string>& arguments) {
     }
 
     if (vm.count("after")) {
-        auto ts = vm["after"].as<std::string>();
+        const auto ts = vm["after"].as<std::string>();
         try {
             m_after = osmium::Timestamp(ts);
         } catch (const std::invalid_argument&) {
@@ -132,7 +132,7 @@ bool CommandChangesetFilter::setup(const std::vector<std::string>& arguments) {
     }
 
     if (vm.count("before")) {
-        auto ts = vm["before"].as<std::string>();
+        const auto ts = vm["before"].as<std::string>();
         try {
             m_before = osmium::Timestamp(ts);
         } catch (const std::invalid_argument&) {
@@ -216,14 +216,14 @@ bool CommandChangesetFilter::run() {
     m_vout << "Opening input file...\n";
     osmium::io::Reader reader{m_input_file, osmium::osm_entity_bits::changeset};
 
-    auto input = osmium::io::make_input_iterator_range<osmium::Changeset>(reader);
+    const auto input = osmium::io::make_input_iterator_range<osmium::Changeset>(reader);
 
     osmium::io::Header header{reader.header()};
     setup_header(header);
 
     m_vout << "Opening output file...\n";
     osmium::io::Writer writer{m_output_file, header, m_output_overwrite, m_fsync};
-    auto out = osmium::io::make_output_iterator(writer);
+    const auto out = osmium::io::make_output_iterator(writer);
 
     m_vout << "Filtering data...\n";
 

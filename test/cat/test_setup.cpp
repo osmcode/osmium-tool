@@ -16,13 +16,13 @@ TEST_CASE("cat") {
     SECTION("stdin osm to stdout pbf") {
         cmd.setup({"-F", "osm", "-f", "pbf"});
 
-        auto ifs = cmd.input_files();
+        const auto ifs = cmd.input_files();
         REQUIRE(ifs.size() == 1);
         REQUIRE(ifs.front().format() == osmium::io::file_format::xml);
         REQUIRE(ifs.front().compression() == osmium::io::file_compression::none);
         REQUIRE(ifs.front().filename().empty());
 
-        auto of = cmd.output_file();
+        const auto of = cmd.output_file();
         REQUIRE(of.format() == osmium::io::file_format::pbf);
         REQUIRE(of.filename().empty());
 
@@ -50,7 +50,7 @@ TEST_CASE("cat") {
         REQUIRE(ifs[1].compression() == osmium::io::file_compression::none);
         REQUIRE(ifs[1].filename() == "b.pbf");
 
-        auto of = cmd.output_file();
+        const auto of = cmd.output_file();
         REQUIRE(of.format() == osmium::io::file_format::opl);
         REQUIRE(of.filename() == "output");
 

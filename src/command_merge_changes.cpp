@@ -97,7 +97,7 @@ bool CommandMergeChanges::run() {
     setup_header(header);
 
     osmium::io::Writer writer{m_output_file, header, m_output_overwrite, m_fsync};
-    auto out = osmium::io::make_output_iterator(writer);
+    const auto out = osmium::io::make_output_iterator(writer);
 
     // this will contain all the buffers with the input data
     std::vector<osmium::memory::Buffer> changes;

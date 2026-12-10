@@ -322,7 +322,7 @@ bool CommandApplyChanges::run() {
 
         m_vout << "Applying changes and writing them to output...\n";
         const auto input = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader);
-        auto out = osmium::io::make_output_iterator(writer);
+        const auto out = osmium::io::make_output_iterator(writer);
 
         if (m_redact) {
             std::set_union(objects.begin(),
@@ -360,7 +360,7 @@ bool CommandApplyChanges::run() {
             m_vout << "Applying changes and writing them to output...\n";
             const auto input = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader);
             copy_first_with_id copy_first{&writer};
-            auto output_it = std::back_inserter(copy_first);
+            const auto output_it = std::back_inserter(copy_first);
 
             std::set_union(objects.begin(),
                            objects.end(),

@@ -29,7 +29,7 @@ void read_id_osm_file(const std::string& file_name, ids_type& ids) {
 }
 
 void parse_and_add_id(const std::string& s, ids_type& ids, osmium::item_type default_item_type) {
-    auto p = osmium::string_to_object_id(s.c_str(), osmium::osm_entity_bits::nwr, default_item_type);
+    const auto p = osmium::string_to_object_id(s.c_str(), osmium::osm_entity_bits::nwr, default_item_type);
     if (p.second < 0) {
         throw std::runtime_error{"This command does not work with negative IDs"};
     }

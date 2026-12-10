@@ -157,7 +157,7 @@ bool CommandDiff::setup(const std::vector<std::string>& arguments) {
             }
             m_output_file.set("add_metadata", metadata);
 
-            auto f = m_output_file.format();
+            const auto f = m_output_file.format();
             if (f != osmium::io::file_format::opl && f != osmium::io::file_format::debug) {
                 throw argument_error("File format does not support diff output. Use 'compact', 'opl' or 'debug' format.");
             }
@@ -293,12 +293,12 @@ void CommandDiff::update_object_crc(osmium::CRC<osmium::CRC_zlib>* crc, const os
 bool CommandDiff::run() {
     osmium::io::Reader reader1{m_input_files[0], osm_entity_bits()};
     osmium::io::ReaderWithProgressBar reader2{display_progress(), m_input_files[1], osm_entity_bits()};
-    auto in1 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader1);
-    auto in2 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader2);
+    const auto in1 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader1);
+    const auto in2 = osmium::io::make_input_iterator_range<osmium::OSMObject>(reader2);
     auto it1 = in1.begin();
     auto it2 = in2.begin();
-    auto end1 = in1.end();
-    auto end2 = in2.end();
+    const auto end1 = in1.end();
+    const auto end2 = in2.end();
 
     std::unique_ptr<OutputAction> action;
 

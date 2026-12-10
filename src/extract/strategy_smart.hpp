@@ -63,7 +63,7 @@ namespace strategy_smart {
         std::vector<std::string> m_filter_tags;
         osmium::TagsFilter m_filter{true};
 
-        bool check_members_count(const std::size_t size, const std::size_t wanted_members) const noexcept;
+        bool check_members_count(std::size_t size, std::size_t wanted_members) const noexcept;
         bool check_type(const osmium::Relation& relation) const noexcept;
         bool check_tags(const osmium::Relation& relation) const noexcept;
 
